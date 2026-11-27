@@ -1,5 +1,6 @@
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
+import os
 from flask_cors import CORS
 import re
 
@@ -97,11 +98,17 @@ def analyse_message(message):
 
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({
-        "message": "CyberShield Backend is running!",
-        "status": "online"
-    })
+    return send_from_directory(app.root_path, "index.html")
 
+
+@app.route("/style.css")
+def stylesheet():
+    return send_from_directory(app.root_path, "style.css")
+
+
+@app.route("/script.js")
+def javascript():
+    return send_from_directory(app.root_path, "script.js")
 
 @app.route("/api/health", methods=["GET"])
 def health():
@@ -157,7 +164,7 @@ def analyze():
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
     )
