@@ -5,7 +5,7 @@
 
 const $ = (id) => document.getElementById(id);
 
-const API_URL = "http://127.0.0.1:5000/api/analyze";
+const API_URL = "/api/analyze";
 
 // ==========================================
 // COMMON RESULT DISPLAY
